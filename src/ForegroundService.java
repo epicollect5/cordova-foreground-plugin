@@ -11,9 +11,15 @@ import android.os.Bundle;
 import android.annotation.TargetApi;
 
 public class ForegroundService extends Service {
+
+    private static final String TAG = "Epicollect5 Foreground Service";
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent.getAction().equals("start")) {
+
+        String action = "start";
+
+        if(action.equals(intent.getAction())){
             // Start the service
             startPluginForegroundService(intent.getExtras());
         } else {
@@ -31,7 +37,13 @@ public class ForegroundService extends Service {
 
         // Delete notification channel if it already exists
         NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        manager.deleteNotificationChannel("foreground.service.channel");
+        
+        try{
+            manager.deleteNotificationChannel("foreground.service.channel");
+        }
+        catch(UnsupportedOperationException e){
+           Log.e(TAG, "Caught Security Exception", e)
+        }
 
         // Get notification channel importance
         Integer importance;

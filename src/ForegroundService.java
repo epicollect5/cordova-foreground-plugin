@@ -9,6 +9,7 @@ import android.app.NotificationManager;
 import android.os.IBinder;
 import android.os.Bundle;
 import android.annotation.TargetApi;
+import android.util.Log;
 
 public class ForegroundService extends Service {
 
@@ -27,6 +28,8 @@ public class ForegroundService extends Service {
             stopForeground(true);
             stopSelf();
         }
+        
+
 
         return START_STICKY;
     }
@@ -42,7 +45,7 @@ public class ForegroundService extends Service {
             manager.deleteNotificationChannel("foreground.service.channel");
         }
         catch(UnsupportedOperationException e){
-           Log.e(TAG, "Caught Security Exception", e)
+           Log.e(TAG, "Caught Security Exception", e);
         }
 
         // Get notification channel importance

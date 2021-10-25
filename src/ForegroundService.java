@@ -13,7 +13,7 @@ import android.util.Log;
 
 public class ForegroundService extends Service {
 
-    private static final String TAG = "Epicollect5 Foreground Service";
+    private static final String TAG = "Foreground Service";
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
@@ -28,8 +28,6 @@ public class ForegroundService extends Service {
             stopForeground(true);
             stopSelf();
         }
-        
-
 
         return START_STICKY;
     }
